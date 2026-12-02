@@ -1,0 +1,232 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --seitenrand: 40px;
+    --raster-luecke: 0.4rem;
+    --raster-schritt: calc(16.6667% + 0.0667rem);
+    margin: 0;
+    padding: 24px;
+    background: #ffffff;
+}
+
+/* Das Raster zeigt die sechs Spalten und blockiert keine Links. */
+body::after {
+    position: fixed;
+    inset: 0 var(--raster-luecke);
+    z-index: 100;
+    background-image: linear-gradient(
+        to right,
+        rgb(50 110 180 / 8%) 0 calc(100% - var(--raster-luecke)),
+        transparent calc(100% - var(--raster-luecke)) 100%
+    );
+    background-position: 0 0;
+    background-repeat: repeat-x;
+    background-size: var(--raster-schritt) 100%;
+    content: "";
+    pointer-events: none;
+}
+
+.buchlayout {
+    padding: 0;
+}
+
+.header {
+    position: relative;
+    z-index: 1;
+    padding: 1rem;
+}
+
+.buchlayout .header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    padding: 1rem 40px 0;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+}
+
+.navigation a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.buchprojekt {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--raster-luecke);
+    margin-inline: 0;
+}
+
+.buchprojekt__meta {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--raster-luecke);
+    margin-inline: var(--seitenrand);
+    padding-block: calc(var(--seitenrand) - var(--raster-luecke));
+    font-family: Arial, sans-serif;
+    font-size: 0.65rem;
+    line-height: 1.2;
+}
+
+.buchprojekt__meta span:first-child {
+    grid-column: 1 / 2;
+}
+
+.buchprojekt__meta span:nth-child(2) {
+    grid-column: 2 / 3;
+}
+
+.buchprojekt__meta span:last-child {
+    grid-column: 3 / -1;
+    text-align: right;
+}
+
+.buchprojekt__beschreibung {
+    grid-column: 3 / 5;
+    margin: 0;
+    margin-bottom: calc(var(--seitenrand) + var(--seitenrand) - var(--raster-luecke) + 0.78rem);
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    text-align: center;
+    hyphens: auto;
+}
+
+.buchprojekt__bild {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0.6rem;
+}
+
+.buchprojekt__bild.buchprojekt__bild--aufmacher {
+    height: 100vh;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.buchprojekt__bild--aufmacher,
+.buchprojekt__bild--doppelseite,
+.buchprojekt__bild--schlussbild {
+    grid-column: 1 / -1;
+    aspect-ratio: 1.55;
+}
+
+.buchprojekt__bild--doppelseite,
+.buchprojekt__bild--schlussbild {
+    width: calc(100% - 0.8rem);
+    margin-inline: 0.4rem;
+}
+
+.buchprojekt__bild--schlussbild {
+    margin-bottom: var(--raster-luecke);
+}
+
+.buchprojekt__bild--detail-links,
+.buchprojekt__bild--detail-rechts {
+    grid-column: span 3;
+    aspect-ratio: 1.55;
+}
+
+.buchprojekt__bild--detail-links {
+    width: calc(100% - 0.4rem);
+    margin-left: 0.4rem;
+}
+
+.buchprojekt__bild--detail-rechts {
+    width: calc(100% - 0.4rem);
+    margin-right: 0.4rem;
+}
+
+.buchprojekt__bild--buchdetail {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+    aspect-ratio: 1.5;
+}
+
+@media (min-width: 40rem) {
+    body {
+        --seitenrand: 2.5vw;
+        --raster-luecke: 0.7vw;
+        --raster-schritt: calc(16.6667% + 0.1167vw);
+        padding: 0;
+    }
+
+    .header {
+        position: relative;
+        z-index: 10;
+        height: 5.5vw;
+        padding: 1.8vw 2.5vw 0;
+    }
+
+    .navigation {
+        font-size: 1vw;
+    }
+
+    .buchprojekt {
+        gap: var(--raster-luecke);
+        width: 92%;
+        max-width: 70rem;
+        margin-inline: auto;
+    }
+
+    .buchprojekt__bild {
+        border-radius: 0.8vw;
+    }
+
+    .buchprojekt__bild--detail-links {
+        width: calc(100% - 0.7vw);
+        margin-left: 0.7vw;
+    }
+
+    .buchprojekt__bild--detail-rechts {
+        width: calc(100% - 0.7vw);
+        margin-right: 0.7vw;
+    }
+
+    .buchprojekt__bild--doppelseite,
+    .buchprojekt__bild--schlussbild {
+        width: calc(100% - 1.4vw);
+        margin-inline: 0.7vw;
+    }
+
+    .buchprojekt__bild--buchdetail {
+        width: 48%;
+    }
+
+    .buchprojekt__bild.buchprojekt__bild--aufmacher {
+        width: 100%;
+    }
+
+    .buchprojekt__meta {
+        padding-block: calc(var(--seitenrand) - var(--raster-luecke));
+        font-size: 0.7vw;
+    }
+
+    .buchprojekt__beschreibung {
+        margin-bottom: calc(var(--seitenrand) + var(--seitenrand) - var(--raster-luecke) + 0.84vw);
+    }
+
+    .buchlayout .header {
+        padding: 1.8vw 2.5vw 0;
+    }
+
+    .buchlayout .buchprojekt {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+}

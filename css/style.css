@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --seitenrand: 40px;
+    --raster-luecke: 0.4rem;
+    --raster-schritt: calc(16.6667% + 0.0667rem);
+    margin: 0;
+    padding: 24px;
+    background: #ffffff;
+}
+
+/* Das transparente Raster zeigt die sechs Spalten, ohne Bilder oder Links zu blockieren. */
+body::after {
+    position: fixed;
+    inset: 0 var(--raster-luecke);
+    z-index: 100;
+    background-image: linear-gradient(
+        to right,
+        rgb(50 110 180 / 8%) 0 calc(100% - var(--raster-luecke)),
+        transparent calc(100% - var(--raster-luecke)) 100%
+    );
+    background-position: 0 0;
+    background-repeat: repeat-x;
+    background-size: var(--raster-schritt) 100%;
+    content: "";
+    pointer-events: none;
+}
+
+.header {
+    position: relative;
+    z-index: 1;
+    padding: 1rem;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+}
+
+.navigation a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.bild {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    border-radius: 2rem;
+    box-shadow: 0 0.5rem 0.8rem rgb(0 0 0 / 25%);
+}
+
+.bild--foto-eins {
+    --bild-drehung: 0deg;
+}
+
+.bild--uebergang {
+    z-index: 1000;
+    animation: bild-uebergang 1.2s ease-in forwards;
+}
+
+@keyframes bild-uebergang {
+    from {
+        transform: rotate(var(--bild-drehung)) scale(1);
+    }
+
+    to {
+        transform: rotate(calc(var(--bild-drehung) + 360deg)) scale(6);
+    }
+}
+
+@media (min-width: 40rem) {
+    body {
+        --seitenrand: 2.5vw;
+        --raster-luecke: 0.7vw;
+        --raster-schritt: calc(16.6667% + 0.1167vw);
+        padding: 0;
+    }
+
+    .header {
+        position: relative;
+        z-index: 10;
+        height: 5.5vw;
+        padding: 1.8vw 2.5vw 0;
+    }
+
+    .navigation {
+        display: flex;
+        justify-content: space-between;
+        font-family: Georgia, serif;
+        font-size: 1vw;
+    }
+
+    .galerie {
+        position: relative;
+        display: block;
+        height: 174vw;
+        overflow: hidden;
+    }
+
+    .bild {
+        position: absolute;
+        width: auto;
+        height: auto;
+        object-fit: cover;
+        border-radius: 4vw;
+        box-shadow: 0 1vw 1.2vw rgb(0 0 0 / 38%);
+    }
+
+    .bild--ausstellung {
+        top: 7vw;
+        left: -4vw;
+        width: 65vw;
+        height: 37vw;
+        object-position: center 55%;
+        transform: rotate(-8deg);
+        z-index: 1;
+    }
+
+    .bild--layout {
+        top: 68vw;
+        left: 8vw;
+        width: 35vw;
+        height: 19vw;
+        object-position: 74% center;
+        transform: rotate(-12deg);
+        z-index: 3;
+    }
+
+    .bild--kleider {
+        top: 119vw;
+        left: 10vw;
+        width: 53vw;
+        height: 29vw;
+        object-position: center 43%;
+        transform: rotate(3deg);
+        z-index: 5;
+    }
+
+    .bild--paris {
+        top: 31vw;
+        right: -4vw;
+        width: 44vw;
+        height: 24vw;
+        object-position: left center;
+        transform: rotate(-12deg);
+        z-index: 3;
+    }
+
+    .bild--schrift {
+        top: 69vw;
+        right: -4vw;
+        width: 47vw;
+        height: 27vw;
+        object-position: center;
+        transform: rotate(8deg);
+        z-index: 5;
+    }
+
+    .bild--logo {
+        top: 149vw;
+        left: -2vw;
+        width: 41vw;
+        height: 23vw;
+        object-position: center;
+        transform: rotate(-7deg);
+        z-index: 7;
+    }
+
+    .bild--foto-eins {
+        --bild-drehung: 9deg;
+        top: 2vw;
+        right: 20vw;
+        width: 28vw;
+        height: 18vw;
+        object-position: 48% 20%;
+        transform: rotate(9deg);
+        z-index: 4;
+    }
+
+    .bild--foto-zwei {
+        top: 44vw;
+        left: 28vw;
+        width: 51vw;
+        height: 30vw;
+        object-position: center;
+        transform: rotate(10deg);
+        z-index: 4;
+    }
+
+    .bild--foto-drei {
+        top: 94vw;
+        right: -5vw;
+        width: 43vw;
+        height: 25vw;
+        object-position: center;
+        transform: rotate(-12deg);
+        z-index: 4;
+    }
+
+    .bild--foto-vier {
+        top: 130vw;
+        right: -2vw;
+        width: 48vw;
+        height: 28vw;
+        object-position: center 35%;
+        transform: rotate(0deg);
+        z-index: 6;
+    }
+
+    .bild--foto-fuenf {
+        top: 82vw;
+        left: -4vw;
+        width: 47vw;
+        height: 26vw;
+        object-position: center;
+        transform: rotate(9deg);
+        z-index: 2;
+    }
+}
